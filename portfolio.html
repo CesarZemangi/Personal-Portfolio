@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cesar Zimangi | Software Engineer Portfolio</title>
+<meta name="description" content="Portfolio of Cesar Zimangi. Software engineer, web developer, graphic designer, photographer, and cybersecurity awareness creator.">
+<meta name="author" content="Cesar Zimangi">
+
+<style>
+:root {
+  --blue: #0a6cff;
+  --mint: #2ee6c5;
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --card: #ffffff;
+}
+
+body.dark {
+  --bg: #020617;
+  --text: #e5e7eb;
+  --card: #020617;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+  color: var(--blue);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+.menu {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.toggle {
+  cursor: pointer;
+}
+
+section {
+  padding: 80px 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+#home {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero span {
+  color: var(--blue);
+}
+
+.hero p {
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.btn {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, var(--blue), var(--mint));
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.skill {
+  margin-bottom: 20px;
+}
+
+.skill span {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+.image-frame {
+transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.image-frame:hover {
+transform: scale(1.05);
+box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}   
+.skill-bar {
+  background: #cbd5f5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 12px;
+  width: 0;
+  background: linear-gradient(135deg, var(--blue), var(--mint));
+  transition: width 1.5s ease;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.project {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.project:hover {
+  transform: translateY(-6px);
+}
+
+.project h3 {
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+form {
+  max-width: 500px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  border: 1px solid #94a3b8;
+  background: var(--bg);
+  color: var(--text);
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #020617;
+  color: #cbd5f5;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 500px;
+  width: 90%;
+}
+
+.close {
+  float: right;
+  font-size: 22px;
+  cursor: pointer;
+}
+.home-wrap {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 40px;
+}
+
+.hero-image {
+animation: float 6s ease-in-out infinite;
+}
+
+.image-frame {
+padding: 6px;
+border-radius: 28px;
+background: linear-gradient(135deg, var(--blue), var(--mint));
+}
+
+.image-frame img {
+width: 320px;
+max-width: 100%;
+border-radius: 22px;
+display: block;
+background: var(--card);
+}
+
+@keyframes float {
+0% { transform: translateY(0); }
+50% { transform: translateY(-12px); }
+100% { transform: translateY(0); }
+}
+#home {
+position: relative;
+}
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+opacity: 1;
+transform: translateY(0);
+}   
+@media (max-width: 768px) {
+.home-wrap {
+flex-direction: column-reverse;
+text-align: center;
+}
+
+.image-frame img {
+width: 240px;
+}
+}
+bg-shapes span {
+position: absolute;
+width: 260px;
+height: 260px;
+background: linear-gradient(135deg, var(--blue), var(--mint));
+filter: blur(120px);
+opacity: 0.35;
+z-index: -1;
+}
+
+.bg-shapes span:first-child {
+top: 120px;
+left: 60px;
+}
+
+.bg-shapes span:last-child {
+bottom: 120px;
+right: 60px;
+}   
+@media (max-width: 768px) {
+  nav ul {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: var(--card);
+    flex-direction: column;
+    width: 220px;
+    padding: 20px;
+    display: none;
+  }
+
+  nav ul.active {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Cesar Zimangi</div>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+  <ul id="links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#photography">Photography</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><span class="toggle" onclick="toggleDark()">🌙</span></li>
+  </ul>
+</nav>
+
+<section id="home" class="reveal">
+  <div class="hero">
+    <h1>Hi, I am <span>Cesar Zimangi</span></h1>
+    <div class="bg-shapes"> <span></span> <span></span> </div>
+    <div class="hero-image">
+  <div class="image-frame">
+    <img src="profile.jpg" alt="Cesar Zimangi portrait">
+  </div>
+</div>
+
+    <p>
+      Software engineering student.  
+      ASP.NET focused developer.  
+      Graphic designer and photographer.  
+      Cybersecurity awareness creator.
+    </p>
+    <a href="#projects" class="btn">View Work</a>
+  </div>
+</section>
+
+<section id="about" class="reveal">
+  <h2>About</h2>
+  <p>
+    I build structured web systems with clean logic and user focused design.
+    My work blends development, creativity, and digital safety education.
+  </p>
+</section>
+
+<section id="skills" class="reveal">
+  <h2>Skills</h2>
+
+  <div class="skill">
+    <span>ASP.NET and C Sharp</span>
+    <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
+  </div>
+
+  <div class="skill">
+    <span>HTML, CSS, JavaScript</span>
+    <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
+  </div>
+
+  <div class="skill">
+    <span>MySQL and Database Design</span>
+    <div class="skill-bar"><div class="skill-fill" data-width="75%"></div></div>
+  </div>
+
+  <div class="skill">
+    <span>Cybersecurity Awareness</span>
+    <div class="skill-bar"><div class="skill-fill" data-width="70%"></div></div>
+  </div>
+
+  <div class="skill">
+    <span>Technical Writing</span>
+    <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2>Projects</h2>
+
+  <div class="projects">
+    <div class="project" onclick="openModal('ASP.NET mental health platform with journaling, assessments, coping tools, admin messaging, and MySQL database.')">
+      <h3>Mental Health Support Platform</h3>
+      <p>Wellness focused web system.</p>
+    </div>
+
+    <div class="project" onclick="openModal('E library system with uploads, search, categorization, reading history, and personal notes.')">
+      <h3>E Library Management System</h3>
+      <p>Book organization platform.</p>
+    </div>
+
+    <div class="project" onclick="openModal('Learning platform with courses, assessments, progress tracking, and admin control.')">
+      <h3>Learning Management System</h3>
+      <p>Education focused system.</p>
+    </div>
+
+    <div class="project" onclick="openModal('Cybersecurity education content focused on scams, privacy, and online safety.')">
+      <h3>Cybersecurity Awareness</h3>
+      <p>Digital safety education.</p>
+    </div>
+  </div>
+</section>
+
+<section id="design" class="reveal">
+  <h2>Graphic Design</h2>
+
+  <div class="projects">
+    <div class="project">
+      <h3>Brand Identity</h3>
+      <p>Logos and brand systems.</p>
+    </div>
+
+    <div class="project">
+      <h3>Digital Products</h3>
+      <p>Planners and templates.</p>
+    </div>
+
+    <div class="project">
+      <h3>Design Tools</h3>
+      <p>Canva and Figma workflows.</p>
+    </div>
+  </div>
+</section>
+
+<section id="photography" class="reveal">
+  <h2>Photography</h2>
+
+  <div class="projects">
+    <div class="project">
+      <h3>Portrait Photography</h3>
+      <p>People focused visuals.</p>
+    </div>
+
+    <div class="project">
+      <h3>Product Photography</h3>
+      <p>Clean product visuals.</p>
+    </div>
+
+    <div class="project">
+      <h3>Editing</h3>
+      <p>Color and light control.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Contact</h2>
+
+  <p>
+    Interested in collaboration, freelance work, or project discussions.
+  </p>
+
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button class="btn">Send Message</button>
+  </form>
+
+  <p>
+    Email. ujikacaesar@email.com  
+    Location. Remote friendly
+  </p>
+</section>
+
+<footer>
+  © 2025 Cesar Zimangi
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById("links").classList.toggle("active")
+}
+
+function toggleDark() {
+  document.body.classList.toggle("dark")
+}
+
+function openModal(text) {
+  document.getElementById("modalText").innerText = text
+  document.getElementById("modal").style.display = "flex"
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none"
+}
+const reveals = document.querySelectorAll(".reveal")
+
+function revealOnScroll() {
+reveals.forEach(r => {
+const top = r.getBoundingClientRect().top
+const height = window.innerHeight
+if (top < height - 120) {
+r.classList.add("active")
+}
+})
+}
+
+window.addEventListener("scroll", revealOnScroll)
+revealOnScroll()
+
+const skills = document.querySelectorAll(".skill-fill")
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.width = entry.target.dataset.width
+    }
+  })
+})
+
+skills.forEach(skill => observer.observe(skill))
+</script>
+
+</body>
+</html>
